@@ -79,7 +79,6 @@
 | 6 | Google Business Profile (service-area, same name and phone) | Not recorded as done |
 | 7 | 15 pages above readability grade 9 (see Checks) | Optional rewrite pass |
 | 8 | Growth: Nashville neighborhood pages + new blog clusters (earlier candidates: no-insurance post 140/mo, neighbor's-fire post 70/mo). Out-of-county towns dropped for now; user chose Nashville neighborhoods | Waiting for the Semrush limit to reset (user decision 2026-12-26) |
-
 | 9 | Lead form on service + location pages (Cloudflare Pages Function, leads passed to a local provider) | Waiting for delivery email + LeadSmart form code from user. Note: CSP `form-action 'self'` fits a same-site Pages Function; a LeadSmart embed may need CSP changes |
 
 ## How these files are kept
