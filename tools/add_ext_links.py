@@ -52,11 +52,23 @@ U = dict(
     nws="https://www.weather.gov/ohx/20231209",
     getalarmed="https://www.tn.gov/commerce/fire/prevention-education-and-outreach/get-alarmed-tn.html",
     wiki_soda="https://en.wikipedia.org/wiki/Soda_blasting",
+    wiki_antioch="https://en.wikipedia.org/wiki/Antioch,_Nashville",
+    wiki_brentwood="https://en.wikipedia.org/wiki/Brentwood,_Tennessee",
+    wiki_eastnash="https://en.wikipedia.org/wiki/East_Nashville,_Tennessee",
+    wiki_franklin="https://en.wikipedia.org/wiki/Franklin,_Tennessee",
+    wiki_goodlettsville="https://en.wikipedia.org/wiki/Goodlettsville,_Tennessee",
+    wiki_madison="https://en.wikipedia.org/wiki/Madison,_Tennessee",
+    wiki_hendersonville="https://en.wikipedia.org/wiki/Hendersonville,_Tennessee",
+    wiki_murfreesboro="https://en.wikipedia.org/wiki/Murfreesboro,_Tennessee",
 )
 
 # Sources that may be linked even if missing from a page's Sources box;
 # they are appended to the box so every in-text link is listed there.
-EXTRA = {"getalarmed": "TDCI: Get Alarmed, Tennessee! smoke alarm program"}
+EXTRA = {
+    "getalarmed": "TDCI: Get Alarmed, Tennessee! smoke alarm program",
+    "tdci": "TDCI: Rebuilding after a loss, managing the claims experience",
+    "nfpa_cook": "NFPA: Home Cooking Fires report",
+}
 
 # (anchor regex, candidate URL keys in preference order, paragraph-context regex or None)
 # Order = priority (most specific first).
@@ -90,13 +102,23 @@ RULES = [
     (r"U\.S\. Fire Administration|\bUSFA\b", ["usfa"], None),
     (r"(?:the )?Tennessee(?:'s)? Department of Commerce (?:and|&) Insurance", ["tdci", "tdci21"], None),
     (r"\bTDCI\b", ["tdci", "tdci21"], None),
-    (r"Metro Codes", ["codes"], None),
-    (r"soda blasting", ["wiki_soda"], None),
+    (r"Metro (?:Nashville )?Codes", ["codes"], None),
+    (r"(?i:soda blasting)", ["wiki_soda"], None),
+    (r"fire and smoke odor management", ["iicrc"], None),
     (r"Get Alarmed, Tennessee!(?: program)?", ["getalarmed"], None),
+    # entity links: first body mention of the place a location page is about
+    (r"\bAntioch\b", ["wiki_antioch"], None),
+    (r"\bBrentwood\b", ["wiki_brentwood"], None),
+    (r"\bEast Nashville\b", ["wiki_eastnash"], None),
+    (r"\bFranklin\b", ["wiki_franklin"], None),
+    (r"\bGoodlettsville\b", ["wiki_goodlettsville"], None),
+    (r"\bMadison\b", ["wiki_madison"], None),
+    (r"\bHendersonville\b", ["wiki_hendersonville"], None),
+    (r"\bMurfreesboro\b", ["wiki_murfreesboro"], None),
 ]
 
 SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "button", "script", "style", "summary"}
-SKIP_CLASSES = {"sources", "cta", "btn", "callbar", "faq-q"}
+SKIP_CLASSES = {"sources", "cta", "btn", "callbar", "faq-q", "quick", "breadcrumb", "pills", "area-pills"}
 BLOCKS = ("p", "li", "td", "dd")
 
 
@@ -131,6 +153,7 @@ def process(path, dry=False):
             continue  # this rule already fired on an earlier run
         cands = [k for k in keys if U[k] in listed or (k in EXTRA and box)]
         cands = [k for k in cands if U[k] not in linked]
+        cands.sort(key=lambda k: U[k] not in listed)  # listed sources before EXTRA ones
         if not cands:
             continue
         key = cands[0]

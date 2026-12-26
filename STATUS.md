@@ -1,10 +1,13 @@
 # STATUS: Nashville Fire Removal Pros
 
-**Last updated:** 2026-12-25 · **Latest change:** R-021, audit tool rebuilt (`public/` is now the master copy) · **History:** [RECORD-REGISTER.md](RECORD-REGISTER.md)
+**Last updated:** 2026-12-26 · **Latest change:** R-024, internal + external link pass · **History:** [RECORD-REGISTER.md](RECORD-REGISTER.md)
 
 ## Next step
 
-**Get LeadSmart's review of the site** (Open items, #2). Submit firedamagerestorationnashvilletn.us to LeadSmart for compliance review and record the result here. Their approval also unlocks the cost-post price ranges (#3).
+1. **You: mark `call_click` as a key event in GA4** (Admin → Data display → Events, or Key events → New key event). Then I record it.
+2. **You: send the lead-form email and the LeadSmart form code.** I then build the form on service and location pages (Cloudflare Pages Function, `lead_form_submit` GA4 event, consent wording, privacy-policy update).
+3. **When Semrush resets:** keyword research for Nashville neighborhood pages and new blog clusters, then a plan for approval.
+4. LeadSmart review of the site (Open items #2).
 
 ## How the site is edited
 
@@ -25,7 +28,9 @@
 | Primary keyword | fire damage restoration Nashville, TN |
 | Hosting | Cloudflare Pages, Git-connected to `main` |
 | Deploy config | `wrangler.jsonc` → `pages_build_output_dir: "./public"` |
-| Analytics | GA4 G-HJ1W64BYM7, phone taps tracked as `call_click`; GSC and Bing Webmaster Tools set up (reported by user 2026-11-11) |
+| Analytics | GA4 G-HJ1W64BYM7, phone taps tracked as `call_click` (not yet a key event); Cloudflare Web Analytics on |
+| Search Console | Verified; sitemap 43 pages; 43 indexed, 0 not indexed (user, 2026-12-26) |
+| Bing Webmaster Tools | Imported from GSC; sitemap submitted |
 
 ## Pages published: 44
 
@@ -45,9 +50,9 @@
 
 | Type | Count |
 | --- | --- |
-| Internal in-text links | 560 across 44 pages; every page has 3+ inbound links |
-| In-text external links to credited sources | 70 on 28 pages (max 4 per page), each also in that page's Sources box; new tab, `rel="noopener"` |
-| Sources-box external links | 139 |
+| Internal in-text links | 627 across 44 pages; every page has 3+ inbound links; every location page links to all 9 services and 2–5 guides |
+| In-text external links to credited sources | 86 on 28 pages (max 4 per page), each also in that page's Sources box; new tab, `rel="noopener"` |
+| Sources-box external links | 143 |
 
 `tools/add_ext_links.py public` adds the source links; it is safe to re-run (adds nothing when links are already there). Run it after any rebuild.
 
@@ -69,11 +74,13 @@
 | 1 | Build generator | Closed 2026-12-25: ZIP not available; `public/` is the master copy and `tools/audit.py` replaces the old audit (R-021) |
 | 2 | LeadSmart review and approval of the site | **Next step**: not recorded as done |
 | 3 | Price ranges in the cost post | On hold until LeadSmart passes the site (user decision 2026-11-11) |
-| 4 | Live site check (domain resolving, GA4 Realtime, `call_click` marked as key event in GA4) | Not verified from here |
+| 4 | GA4: mark `call_click` as key event | **User action** (steps given 2026-12-26). GSC shows 43/43 indexed, so the live site resolves |
 | 5 | Social links point to platform home pages | Waiting for real profile URLs |
 | 6 | Google Business Profile (service-area, same name and phone) | Not recorded as done |
 | 7 | 15 pages above readability grade 9 (see Checks) | Optional rewrite pass |
-| 8 | Candidate topics, not yet validated: no-insurance post (140/mo), neighbor's-fire post (70/mo), Mt. Juliet/Lebanon and Smyrna/La Vergne location pages | Validate in Semrush before planning. On hold: user asked not to use Semrush until further notice (2026-12-25) |
+| 8 | Growth: Nashville neighborhood pages + new blog clusters (earlier candidates: no-insurance post 140/mo, neighbor's-fire post 70/mo). Out-of-county towns dropped for now; user chose Nashville neighborhoods | Waiting for the Semrush limit to reset (user decision 2026-12-26) |
+
+| 9 | Lead form on service + location pages (Cloudflare Pages Function, leads passed to a local provider) | Waiting for delivery email + LeadSmart form code from user. Note: CSP `form-action 'self'` fits a same-site Pages Function; a LeadSmart embed may need CSP changes |
 
 ## How these files are kept
 
